@@ -4,16 +4,16 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const META = {
-    phone:    { t: 'CLIENT', s: 'POST /v1/turn', c: '#9ca3af', stage: '01 Request', id: 'EDGE-00' },
-    orch:     { t: 'ORCHESTRATOR', s: 'turn router', c: '#38bdf8', stage: '02 Route', id: 'SVC-01' },
-    jev:      { t: 'JEV', s: 'decides · reads values', c: '#c084fc', row: true },
-    llm:      { t: 'LLM', s: 'wording · answers only', c: '#f472b6', row: true },
-    insight:  { t: 'INSIGHTS', s: 'Jev picks · code draws', c: '#22d3ee', row: true },
-    rules:    { t: 'SCREEN LINK', s: 'if Jev is down', c: '#facc15', row: true, fallback: true },
-    safety:   { t: 'SAFETY GATE', s: 'deterministic', c: '#4ade80', stage: '04 Guard', id: 'SVC-02' },
-    bank:     { t: 'CORE BANKING', s: 'write · read-back', c: '#60a5fa', stage: '05 Execute', id: 'EXT-01' },
-    composer: { t: 'UI COMPOSER', s: 'results → blocks', c: '#e879f9', stage: '06 Compose', id: 'SVC-03' },
-    render:   { t: 'CLIENT', s: 'renders blocks', c: '#9ca3af', stage: '07 Render', id: 'EDGE-00' },
+    phone:    { t: 'CLIENT', s: 'POST /v1/turn', c: '#475569', stage: '01 Request', id: 'EDGE-00' },
+    orch:     { t: 'ORCHESTRATOR', s: 'turn router', c: '#0284c7', stage: '02 Route', id: 'SVC-01' },
+    jev:      { t: 'JEV', s: 'decides · reads values', c: '#7c3aed', row: true },
+    llm:      { t: 'LLM', s: 'wording · answers only', c: '#db2777', row: true },
+    insight:  { t: 'INSIGHTS', s: 'Jev picks · code draws', c: '#0891b2', row: true },
+    rules:    { t: 'SCREEN LINK', s: 'if Jev is down', c: '#d97706', row: true, fallback: true },
+    safety:   { t: 'SAFETY GATE', s: 'deterministic', c: '#16a34a', stage: '04 Guard', id: 'SVC-02' },
+    bank:     { t: 'CORE BANKING', s: 'write · read-back', c: '#2563eb', stage: '05 Execute', id: 'EXT-01' },
+    composer: { t: 'UI COMPOSER', s: 'results → blocks', c: '#c026d3', stage: '06 Compose', id: 'SVC-03' },
+    render:   { t: 'CLIENT', s: 'renders blocks', c: '#475569', stage: '07 Render', id: 'EDGE-00' },
   };
   const ROWS = ['jev', 'llm', 'insight', 'rules'];
   // Plain-language narration of what the request is doing right now.
@@ -112,8 +112,8 @@
       svg.classList.add('flow-svg'); svg.classList.toggle('vert', vert);
       const L = vert ? vertical() : horizontal(), [vx, vy, vw, vh] = L.view;
       svg.setAttribute('viewBox', L.view.join(' '));
-      mk('defs', {}).innerHTML = '<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#22d3ee0d" stroke-width=".6"/></pattern>' +
-        '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+      mk('defs', {}).innerHTML = '<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#94a3b81f" stroke-width=".6"/></pattern>' +
+        '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
       mk('rect', { x: vx, y: vy, width: vw, height: vh, fill: 'url(#grid)' });
       const G = L.group;
       mk('rect', { x: G.x, y: G.y, width: G.w, height: G.h, class: 'group' });

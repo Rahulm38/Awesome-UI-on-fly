@@ -6,34 +6,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Awesome UI on Fly</title>
   <meta name="description" content="A card assistant that decides and builds its UI on the fly — with every model call, score and latency visible.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e7490%22/%3E%3Cpath fill=%22%23ecfeff%22 d=%22M13 6c.7 5.8 3.4 8.5 9.2 9.2-5.8.7-8.5 3.4-9.2 9.2-.7-5.8-3.4-8.5-9.2-9.2 5.8-.7 8.5-3.4 9.2-9.2z%22/%3E%3C/svg%3E">
-  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23015b7e%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M13 6c.7 5.8 3.4 8.5 9.2 9.2-5.8.7-8.5 3.4-9.2 9.2-.7-5.8-3.4-8.5-9.2-9.2 5.8-.7 8.5-3.4 9.2-9.2z%22/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f5f7">
   <meta property="og:title" content="Awesome UI on Fly">
   <meta property="og:description" content="Decisions and interfaces made on the fly — every model call, score and timing shown live.">
   <meta property="og:type" content="website">
-  <!-- Share preview. Once the site is live, change og-image.png below to its FULL address,
-       e.g. https://<you>.github.io/<repo>/og-image.png — LinkedIn and Facebook need an absolute URL. -->
   <meta property="og:image" content="https://rahulm38.github.io/Awesome-UI-on-fly/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Awesome UI on Fly — a phone drawing a spending chart on the fly, beside a live HUD of the Jev, LLM and insights calls.">
+  <meta property="og:image:alt" content="Awesome UI on Fly — a phone drawing a spending chart on the fly, beside a live view of the Jev, LLM and insights calls.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Awesome UI on Fly">
   <meta name="twitter:description" content="Decisions and interfaces made on the fly — every model call, score and timing shown live.">
   <meta name="twitter:image" content="https://rahulm38.github.io/Awesome-UI-on-fly/og-image.png">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=93">
-  <link rel="stylesheet" href="phone.css?v=93">
+  <link rel="stylesheet" href="site.css?v=94">
+  <link rel="stylesheet" href="phone.css?v=94">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span><b>Awesome UI on Fly</b></a>
-    <nav class="top-nav"><a class="hiw" href="architecture.html"><span class="hiw-in"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5c.5 4.4 2.6 6.5 7 7-4.4.5-6.5 2.6-7 7-.5-4.4-2.6-6.5-7-7 4.4-.5 6.5-2.6 7-7z"/></svg>How it works<svg class="ico hiw-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></nav>
+    <a class="brand" href="#">
+      <span class="mark"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span>
+      <b>Awesome UI on Fly</b>
+      <span class="badge-pill">Interactive demo</span>
+    </a>
+    <nav class="top-nav">
+      <a class="btn sm" href="architecture.html">
+        How it works
+        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
   </header>
 
   <section class="hero">
     <h1>Decisions and interfaces, <em>made on the fly.</em></h1>
-    <p>Ask the phone anything. Watch Jev decide and the UI build itself.</p>
+    <p>Ask Nova anything on the phone, or pick a prompt below to see how Jev decides the action and builds the UI live.</p>
   </section>
 
   <main class="stage">
@@ -76,22 +83,50 @@
         </div>
       </div>
       <div class="under">
-        <div class="seg" id="mode-seg" role="radiogroup" aria-label="When to call Jev"><span class="seg-l">Call Jev</span><button data-mode="live" class="on" role="radio" aria-checked="true">As you type</button><button data-mode="send" role="radio" aria-checked="false">On send</button></div>
+        <div class="seg" id="mode-seg" role="radiogroup" aria-label="When to call Jev">
+          <span class="seg-l">Call Jev</span>
+          <button data-mode="live" class="on" role="radio" aria-checked="true">As you type</button>
+          <button data-mode="send" role="radio" aria-checked="false">On send</button>
+        </div>
         <p class="mode-note" id="mode-note">Jev scores every keystroke · actions appear before you send</p>
       </div>
     </section>
 
     <section class="inspector">
       <div class="panel" id="try">
-        <div class="ph"><h2>Scenarios</h2><small>see it · click to play it</small><div class="r"><button class="btn sm" id="surprise" type="button"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.5c2 0 3.2.9 4.3 2.6l.4.8c1.1 1.7 2.3 2.6 4.3 2.6H20M17 9.8 20 13l-3 3M4 17h3.5c1.4 0 2.4-.4 3.2-1.2M13.3 8.2c.8-.8 1.8-1.2 3.2-1.2H20M17 4l3 3-3 3"/></svg>Surprise me</button></div></div>
+        <div class="ph">
+          <div>
+            <h2>Try a prompt</h2>
+            <small>Click any example to play it on the phone</small>
+          </div>
+          <div class="r">
+            <button class="btn sm" id="surprise" type="button">
+              <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3.5c2 0 3.2.9 4.3 2.6l.4.8c1.1 1.7 2.3 2.6 4.3 2.6H20M17 9.8 20 13l-3 3M4 17h3.5c1.4 0 2.4-.4 3.2-1.2M13.3 8.2c.8-.8 1.8-1.2 3.2-1.2H20M17 4l3 3-3 3"/></svg>
+              Surprise me
+            </button>
+          </div>
+        </div>
         <div class="scen-tabs" id="scen-tabs" role="tablist" aria-label="Scenario groups"></div>
         <div class="scen" id="scenarios" role="tabpanel"></div>
-        <div class="narrate" id="narrate"><span class="np"><i class="np-dot"></i><span><b>Pick one</b> · or type in the phone</span></span></div>
+        <div class="narrate" id="narrate"><span class="np"><i class="np-dot"></i><span><b>Pick an example above</b> · or type directly into the phone</span></span></div>
       </div>
 
       <div class="panel" id="flow-panel">
-        <div class="ph"><h2>System flow</h2><small id="trace-label">waiting for a message</small><div class="r"><div class="sim" role="group" aria-label="Simulate models (nothing real is called)"><span class="sim-l">Simulate</span><label class="chip-tg" title="Jev picks the action and reads its values. Off: nothing decides — the phone says so and links to the right screen; the typing tray goes quiet."><input type="checkbox" data-model="jev" checked aria-label="Jev"><span><i></i>Jev</span></label><label class="chip-tg" title="The LLM only words answers (headlines), never decides. Off: templated wording, same decisions."><input type="checkbox" data-model="llm" checked aria-label="LLM"><span><i></i>LLM</span></label><label class="chip-tg out" title="Jev times out (5.0 s + one retry, 7.0 s budget) and the phone links to the right screen; the LLM misses its 1.5 s cap and templated words are used."><input type="checkbox" id="outage" aria-label="Model outage"><span><i></i>Outage</span></label></div></div></div>
-        <div class="flow-wrap"><span class="live" id="live"><i></i>idle</span><svg id="flow" role="img" aria-label="Request pipeline: client, orchestrator, then Jev, LLM and Insights in parallel (rules as fallback), safety gate, core banking, UI composer, back to the client. It animates each live request; the line below describes the current stage."></svg></div>
+        <div class="ph">
+          <div>
+            <h2>Under the hood</h2>
+            <small id="trace-label">Waiting for a message</small>
+          </div>
+          <div class="r">
+            <div class="sim" role="group" aria-label="Simulate models (nothing real is called)">
+              <span class="sim-l">Simulate</span>
+              <label class="chip-tg" title="Jev picks the action and reads its values. Off: nothing decides — the phone says so and links to the right screen; the typing tray goes quiet."><input type="checkbox" data-model="jev" checked aria-label="Jev"><span><i></i>Jev</span></label>
+              <label class="chip-tg" title="The LLM only words answers (headlines), never decides. Off: templated wording, same decisions."><input type="checkbox" data-model="llm" checked aria-label="LLM"><span><i></i>LLM</span></label>
+              <label class="chip-tg out" title="Jev times out (5.0 s + one retry, 7.0 s budget) and the phone links to the right screen; the LLM misses its 1.5 s cap and templated words are used."><input type="checkbox" id="outage" aria-label="Model outage"><span><i></i>Outage</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="flow-wrap"><span class="live" id="live"><i></i>idle</span><svg id="flow" role="img" aria-label="Request pipeline: client, orchestrator, then Jev, LLM and Insights in parallel (rules as fallback), safety gate, core banking, UI composer, back to the client."></svg></div>
         <div class="flow-say" id="flow-say"><i></i><span></span></div>
         <div class="summary" id="summary"><span>Waiting for the first request</span></div>
       </div>
@@ -105,37 +140,40 @@
         </div>
         <div class="tab on" id="p-scores" role="tabpanel" aria-labelledby="t-scores" data-pane="scores">
           <div class="sub"><small id="scores-text"></small><div id="score-tabs" class="mini-tabs" role="tablist" aria-label="Message parts"></div></div>
-          <div id="scores"><p class="hud-empty">awaiting first request<i>_</i></p></div>
+          <div id="scores"><p class="hud-empty">Send a message or pick a prompt to see Jev's decision scores.</p></div>
         </div>
-        <div class="tab" id="p-latency" role="tabpanel" aria-labelledby="t-latency" data-pane="latency"><div id="waterfall"><p class="empty hud-empty">awaiting first request<i>_</i></p></div></div>
+        <div class="tab" id="p-latency" role="tabpanel" aria-labelledby="t-latency" data-pane="latency"><div id="waterfall"><p class="empty hud-empty">Latency breakdown will appear here after the first request.</p></div></div>
         <div class="tab" id="p-payload" role="tabpanel" aria-labelledby="t-payload" data-pane="payload">
-          <div class="sub"><small id="json-title">Click a row in Latency to inspect it</small>
+          <div class="sub"><small id="json-title">Click a row in Latency to inspect its payload</small>
             <div class="mini-tabs" id="side-tabs" role="tablist" aria-label="Payload side"><button role="tab" data-side="req">Request</button><button role="tab" data-side="res" class="on">Response</button></div></div>
-          <pre id="json" class="json"><span class="hud-empty">select a span in Latency<i>_</i></span></pre>
+          <pre id="json" class="json"><span class="hud-empty">Select a span in Latency to inspect its JSON.</span></pre>
         </div>
         <div class="tab" id="p-log" role="tabpanel" aria-labelledby="t-log" data-pane="log"><ol id="log" class="log"></ol></div>
       </div>
     </section>
   </main>
 
-  <footer class="foot"><span>Fictional data · no network calls</span><span><button class="linkish" id="replay-intro" type="button">Replay intro</button> · <button class="linkish" id="shuffle" type="button" title="Reload with different fictional data">Shuffle data</button> · <a href="architecture.html">How it works</a></span></footer>
+  <footer class="foot">
+    <span>Fictional data · runs locally in your browser with no network calls</span>
+    <span><button class="linkish" id="replay-intro" type="button">Replay intro</button> · <button class="linkish" id="shuffle" type="button" title="Reload with different fictional data">Shuffle data</button> · <a href="architecture.html">How it works</a></span>
+  </footer>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2.5c.5 4.4 2.6 6.5 7 7-4.4.5-6.5 2.6-7 7-.5-4.4-2.6-6.5-7-7 4.4-.5 6.5-2.6 7-7zM18.5 13c.25 2 1.2 3 3.2 3.2-2 .25-3 1.2-3.2 3.2-.25-2-1.2-3-3.2-3.2 2-.25 3-1.2 3.2-3.2zM5 16.5c.2 1.5.9 2.2 2.4 2.4-1.5.2-2.2.9-2.4 2.4-.2-1.5-.9-2.2-2.4-2.4 1.5-.2 2.2-.9 2.4-2.4z"/></symbol>
   </defs></svg>
 
-  <script src="js/icons.js?v=93"></script>
-  <script src="js/a11y.js?v=93"></script>
-  <script src="js/flowgraph.js?v=93"></script>
-  <script src="js/data.js?v=93"></script>
-  <script src="js/jev.js?v=93"></script>
-  <script src="js/llm.js?v=93"></script>
-  <script src="js/insights.js?v=93"></script>
-  <script src="js/engine.js?v=93"></script>
-  <script src="js/charts.js?v=93"></script>
-  <script src="js/phone.js?v=93"></script>
-  <script src="js/inspector.js?v=93"></script>
-  <script src="js/correct.js?v=93"></script>
-  <script src="js/main.js?v=93"></script>
+  <script src="js/icons.js?v=94"></script>
+  <script src="js/a11y.js?v=94"></script>
+  <script src="js/flowgraph.js?v=94"></script>
+  <script src="js/data.js?v=94"></script>
+  <script src="js/jev.js?v=94"></script>
+  <script src="js/llm.js?v=94"></script>
+  <script src="js/insights.js?v=94"></script>
+  <script src="js/engine.js?v=94"></script>
+  <script src="js/charts.js?v=94"></script>
+  <script src="js/phone.js?v=94"></script>
+  <script src="js/inspector.js?v=94"></script>
+  <script src="js/correct.js?v=94"></script>
+  <script src="js/main.js?v=94"></script>
 </body>
 </html>

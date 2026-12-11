@@ -65,7 +65,7 @@
       if (performance.now() - lastHop < 3500 || document.hidden) continue;
       for (const k of (recorded.length ? recorded : SAMPLE)) {
         if (performance.now() - lastHop < 3500) break;
-        await packet(k, '#22d3ee', Math.max(320, graph.paths[k].getTotalLength() * 8), true);
+        await packet(k, '#0284c7', Math.max(320, graph.paths[k].getTotalLength() * 8), true);
       }
     }
   })();
@@ -123,7 +123,7 @@
   const wf = $('#waterfall');
   let selected = null;
   function drawWF() {
-    if (!spans.length) { wf.innerHTML = '<p class="hud-empty">awaiting first request<i>_</i></p>'; return; }
+    if (!spans.length) { wf.innerHTML = '<p class="hud-empty">Latency breakdown will appear here after the first request.</p>'; return; }
     const end = Math.max(100, ...spans.map(s => s.start + s.dur));
     wf.innerHTML = '';
     spans.forEach(s => {
@@ -167,7 +167,7 @@
   const PATTERN = { A: 'A · card → done', B: 'B · card → value chips', C: 'C · card → merchant', D: 'D · hand off to a screen', E: 'E · full confirm', F: 'F · navigate only', G: 'G · multi-step plan', H: 'H · nothing', R: 'Read · chart' };
   let decisions = [], part = 0, pres = null, lastPanel = null;
   bus.on('scores', ({ decisions: ds, parts, outage }) => {
-    if (outage) { $('#scores').innerHTML = '<p class="hud-empty">jev unavailable · no decision was made · the phone links to the screen that can do it<i>_</i></p>'; $('#scores-text').textContent = ''; return; } decisions = ds.map((d, i) => ({ d, text: parts[i] })); part = 0; pres = lastPanel && trace && lastPanel.trace === trace.id ? { panel: lastPanel.panel } : null; drawScores(); });
+    if (outage) { $('#scores').innerHTML = '<p class="hud-empty">Jev is unavailable — no decision was made. The phone links directly to the screen that can handle it.</p>'; $('#scores-text').textContent = ''; return; } decisions = ds.map((d, i) => ({ d, text: parts[i] })); part = 0; pres = lastPanel && trace && lastPanel.trace === trace.id ? { panel: lastPanel.panel } : null; drawScores(); });
   bus.on('span', s => { if (s.node === 'insight' && s.res && s.res.visual && trace && s.trace === trace.id && trace.kind === 'turn') { lastPanel = { trace: s.trace, panel: s.res }; pres = Object.assign(pres || {}, { panel: s.res }); drawScores(); } });
   Engine.showDecision = (d, text, p) => { decisions = [{ d, text }]; part = 0; pres = p || null; drawScores(); };
 
@@ -178,7 +178,7 @@
     tabs.innerHTML = decisions.length > 1 ? decisions.map((x, i) => `<button role="tab" class="${i === part ? 'on' : ''}" data-i="${i}">Part ${i + 1}</button>`).join('') : '';
     tabs.querySelectorAll('button').forEach(b => b.onclick = () => { part = +b.dataset.i; drawScores(); });
     const cur = decisions[part];
-    if (!cur) { box.innerHTML = '<p class="hud-empty">awaiting first request<i>_</i></p>'; return; }
+    if (!cur) { box.innerHTML = '<p class="hud-empty">Send a message or pick a prompt to see Jev’s decision scores.</p>'; return; }
     const { d } = cur, top = d.top;
     const barOf = s => (s.type === 'handoff' ? T.handoff : s.highStakes ? T.highStakes : T.act);
     const rows = d.scores.slice(0, 5).map(s => {

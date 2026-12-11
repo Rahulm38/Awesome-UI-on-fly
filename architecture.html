@@ -10,40 +10,38 @@
   <title>Awesome UI on Fly · How it works</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230e7490%22/%3E%3Cpath fill=%22%23ecfeff%22 d=%22M13 6c.7 5.8 3.4 8.5 9.2 9.2-5.8.7-8.5 3.4-9.2 9.2-.7-5.8-3.4-8.5-9.2-9.2 5.8-.7 8.5-3.4 9.2-9.2z%22/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=93">
+  <link rel="stylesheet" href="site.css?v=94">
   <style>
     .doc-wrap { max-width: 1040px; margin: 0 auto; padding: 8px 28px 48px; }
-    .doc-wrap h1 { font: 600 clamp(24px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -.025em; margin: 28px 0 0; }
-    .doc-wrap h2 { font: 600 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #22d3eecc; margin: 36px 0 10px; }
-    .doc-wrap h2 small { font: 12px var(--sans); letter-spacing: 0; text-transform: none; color: var(--text-3); margin-left: 10px; }
-    .fig { position: relative; margin: 0; border: 1px solid #22d3ee1f; border-radius: 4px; overflow: hidden; padding: 18px;
-      background: radial-gradient(120% 90% at 50% 40%, #04161a 0%, #020506 70%); box-shadow: inset 0 0 60px #000; }
-    .fig::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
+    .doc-wrap h1 { font: 650 clamp(24px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -.025em; margin: 28px 0 0; }
+    .doc-wrap h2 { font: 600 12.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 36px 0 10px; }
+    .doc-wrap h2 small { font: 12.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--text-3); margin-left: 10px; }
+    .fig { position: relative; margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 18px;
+      background: var(--surface); box-shadow: var(--shadow); }
     .fig svg { display: block; width: 100%; height: auto; position: relative; }
-    .fig figcaption { font: 11px var(--mono); letter-spacing: .06em; color: var(--hud-dim); margin-top: 10px; position: relative; }
-    table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); background: #ffffff04; }
-    td { color: var(--text-2); } td b { color: var(--text); font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
-    code { font: 12px var(--mono); color: #67e8f9; }
-    .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-    .rule { background: var(--surface); border: 1px solid var(--border); border-left: 2px solid #22d3ee88; border-radius: 4px; padding: 10px 12px; }
-    .rule b { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
-    .rule span { color: var(--text-3); font-size: 12.5px; }
+    .fig figcaption { font: 11.5px var(--mono); color: var(--text-3); margin-top: 10px; position: relative; }
+    table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); background: var(--surface-2); }
+    td { color: var(--text-2); } td b { color: var(--text); font-family: var(--mono); font-size: 12px; }
+    code { font: 12px var(--mono); color: var(--accent); }
+    .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .rule { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 13px; box-shadow: var(--shadow); }
+    .rule b { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .rule span { color: var(--text-2); font-size: 12.5px; }
     svg text { font-family: var(--mono); }
-    .b rect { fill: #03090bcc; stroke-width: 1.2; } .b .t { fill: #e6f6f8; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-anchor: middle; text-transform: uppercase; }
-    .b .s { fill: #7b8f94; font-size: 10px; text-anchor: middle; }
-    .ar { stroke: #22d3ee55; stroke-width: 1.2; fill: none; marker-end: url(#h); } .ar.dash { stroke-dasharray: 3 4; }
-    .lbl { fill: var(--hud-dim); font-size: 10px; } .life { stroke: #22d3ee22; stroke-dasharray: 2 4; }
-    .sq { stroke: #22d3ee88; stroke-width: 1.2; marker-end: url(#h); } .sq.ret { stroke-dasharray: 3 4; stroke: #22d3ee44; }
-    .grp { fill: #22d3ee06; stroke: #22d3ee33; stroke-dasharray: 2 4; }
+    .b rect { fill: #ffffff; stroke-width: 1.5; } .b .t { fill: var(--text); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-anchor: middle; text-transform: uppercase; }
+    .b .s { fill: var(--text-3); font-size: 10px; text-anchor: middle; }
+    .ar { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#h); } .ar.dash { stroke-dasharray: 3 4; }
+    .lbl { fill: var(--text-2); font-size: 10px; } .life { stroke: var(--border-2); stroke-dasharray: 2 4; }
+    .sq { stroke: var(--accent); stroke-width: 1.3; marker-end: url(#h); } .sq.ret { stroke-dasharray: 3 4; stroke: #64748b; }
+    .grp { fill: var(--surface-2); stroke: var(--border-2); stroke-dasharray: 2 4; }
     .points { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; }
-    .points li { font-size: 13px; color: var(--text-2); background: #ffffff06; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; } .points b { color: var(--text); }
+    .points li { font-size: 13px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; } .points b { color: var(--text); }
     .fig-live { padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
-    .fig-live::after { display: none; }
     .fig-live .flow-wrap, .fig-live .flow-say { margin-left: 0; margin-right: 0; }
-    .guards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-    .tscroll { border: 1px solid var(--border); border-radius: 8px; } .tscroll table { border: 0; border-radius: 0; }
+    .guards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .tscroll { border: 1px solid var(--border); border-radius: 10px; } .tscroll table { border: 0; border-radius: 0; }
     .tscroll tr:last-child td { border-bottom: 0; }
     @media (max-width: 760px) {
       .doc-wrap { padding-left: 16px; padding-right: 16px; }
@@ -61,7 +59,7 @@
   <main class="doc-wrap"><h1>How it works</h1>
     <ul class="points"><li><b>Jev</b> decides · action + values</li><li><b>LLM</b> only words answers</li><li><b>Gate</b> guards · only door to the bank</li><li><b>Phone</b> only renders blocks</li></ul>
 
-    <svg width="0" height="0" style="position:absolute"><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee99"/></marker></defs></svg>
+    <svg width="0" height="0" style="position:absolute"><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#015b7e"/></marker></defs></svg>
 
     <h2>System view</h2>
     <figure class="fig fig-live">
@@ -149,7 +147,7 @@
     <h2>A turn — press send</h2>
     <figure class="fig">
       <svg viewBox="0 0 900 500">
-        <g class="lbl" text-anchor="middle" style="font-size:12.5px;fill:#e5edf7;font-weight:600">
+        <g class="lbl" text-anchor="middle" style="font-size:12.5px;fill:#0f172a;font-weight:600">
           <text x="60" y="22">Phone</text><text x="190" y="22">Orchestrator</text><text x="330" y="22">Jev</text><text x="450" y="22">LLM (words)</text><text x="590" y="22">Safety gate</text><text x="720" y="22">Bank</text><text x="840" y="22">Composer</text>
         </g>
         <g class="life"><path d="M60 32V490M190 32V490M330 32V490M450 32V490M590 32V490M720 32V490M840 32V490"/></g>

@@ -267,18 +267,7 @@
     const next = list[(list.indexOf(s) + 1) % list.length];
     const bar = $('#narrate');
     bar.innerHTML = `<span class="np done"><span class="np-ic">${Icon('check', 14)}</span><span class="np-txt"><small>Played</small><b>${s.q}</b></span></span>
-      <span class="np-acts"><button class="btn sm np-all" type="button" aria-controls="scenarios">All scenarios ${Icon('chevron-down', 14)}</button><button class="btn sm np-next" type="button"><small>Next</small><span>${next.q}</span>${Icon('arrow-right', 14)}</button></span>`;
-    // Keep the rest of the gallery in sight: a few live thumbnails of what else there is.
-    const all = GROUPS.flatMap(g => g[2].flatMap(([, l]) => l)), total = all.length;
-    const more = [next, ...list.slice(list.indexOf(next) + 1), ...list].filter((x, i, a) => x !== s && a.indexOf(x) === i).slice(1, 4);
-    const strip = document.createElement('div'); strip.className = 'np-more';
-    strip.innerHTML = `<small>More to try</small>`;
-    more.forEach(x => { const c = card(x); c.classList.add('mini'); strip.appendChild(c); });
-    const seeAll = document.createElement('button'); seeAll.type = 'button'; seeAll.className = 'np-seeall';
-    seeAll.innerHTML = `<b>${total}</b><span>scenarios</span><em>See all ${Icon('arrow-right', 14)}</em>`;
-    seeAll.onclick = () => expand(true);
-    strip.appendChild(seeAll);
-    bar.appendChild(strip);
+      <span class="np-acts"><button class="btn sm np-all" type="button" aria-controls="scenarios">All prompts ${Icon('chevron-down', 14)}</button><button class="btn sm np-next" type="button"><small>Next</small><span>${next.q}</span>${Icon('arrow-right', 14)}</button></span>`;
     bar.classList.add('finished');
     tryPanel.classList.remove('playing-now');
     bar.querySelector('.np-all').onclick = () => expand(true);
@@ -332,9 +321,8 @@
     const c = document.createElement('div');
     c.className = 'pv-card' + (s.q === current ? ' on' : '') + (s.steps ? ' story' : '');
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.dataset.q = s.q;
-    c.setAttribute('aria-label', `Play: ${s.q}`); c.title = s.say;
-    c.appendChild(preview(s));
-    c.insertAdjacentHTML('beforeend', `<div class="pv-meta"><span>${esc(s.q)}</span><em>${esc(s.k)}</em></div><i class="pv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></i>`);
+    c.setAttribute('aria-label', `Play: ${s.q}`);
+    c.innerHTML = `<div class="pv-top"><span class="pv-q">${esc(s.q)}</span><em>${esc(s.k)}</em></div><p class="pv-say">${esc(s.say)}</p><i class="pv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></i>`;
     c.onclick = () => play(s, c);
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(s, c); } };
     return c;
@@ -490,8 +478,6 @@
     markIntro();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     introOn = true;
-    const wide = matchMedia('(min-width: 1181px)').matches;   // phone and flow side by side → spotlight both
-    if (wide) document.body.classList.add('intro');
     const cap = document.createElement('div'); cap.className = 'intro-cap'; cap.setAttribute('role', 'status');
     cap.innerHTML = `<i></i><span>A question becomes UI</span><button type="button">Skip intro</button>`;
     cap.querySelector('button').onclick = endIntro;
