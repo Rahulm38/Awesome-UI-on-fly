@@ -87,7 +87,7 @@
     if (panel) g.appendChild(Charts.render(panel));
     g.appendChild(el('p', 'try', 'Try asking'));
     const row = el('div', 'sugg');
-    chips.forEach(t => { const b = el('button', 'sug', esc(t)); b.onclick = () => { Phone.user(t); Phone.on.send({ text: t }); }; row.appendChild(b); });
+    chips.forEach(t => { const b = el('button', 'sug', esc(t)); b.onclick = () => { if (Phone.on.prefill) Phone.on.prefill(t); else { Phone.user(t); Phone.on.send({ text: t }); } }; row.appendChild(b); });
     g.appendChild(row);
     if (!opening) { chat.appendChild(g); opening = g; }
   };

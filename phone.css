@@ -3,7 +3,7 @@
   --a: #015b7e; --a-soft: #e7eef2; --ink: #222; --ink-2: #646464; --ink-3: #737373; --ink-4: #bdbdbd;
   --hair: #e6e6e6; --fill: #f5f5f5; --ok-bg: #f0f9f0; --warn-bg: #fff6ea; --warn-b: #ffaa2a; --err: #e63636;
   --ease: cubic-bezier(.2, .7, .3, 1);
-  width: 354px; height: clamp(540px, calc(100vh - 154px), 680px); margin: 0 auto; border-radius: 44px; padding: 7px; position: relative; background: #050506;
+  width: 354px; height: clamp(520px, calc(100vh - 178px), 660px); margin: 0 auto; border-radius: 44px; padding: 7px; position: relative; background: #050506;
   box-shadow: 0 0 0 1.5px #45454d, 0 0 0 4.5px #1c1c21, 0 0 0 5.5px #34343b, 0 32px 64px -24px rgba(15, 23, 42, .45), 0 12px 24px -12px rgba(15, 23, 42, .25);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
 }
@@ -138,8 +138,10 @@
 .tray-mini { margin-left: auto; text-align: right; } .tray-mini b { display: block; font-size: 15px; color: var(--ink); } .tray-mini small { font-size: 11px; }
 
 /* input */
-.inputbar { flex: none; display: flex; align-items: center; margin: 0 14px 16px; min-height: 48px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; transition: border-color .15s; }
-.inputbar:focus-within { border-color: #a9c4d0; }
+.inputbar { flex: none; display: flex; align-items: center; margin: 0 14px 16px; min-height: 48px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.inputbar.nudge { border-color: rgba(1, 91, 126, .45); animation: input-nudge 2.6s ease-in-out infinite; }
+@keyframes input-nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(1, 91, 126, .18); } 50% { box-shadow: 0 0 0 4px rgba(1, 91, 126, .12); } }
+.inputbar:focus-within { border-color: #015b7e; box-shadow: 0 0 0 3px rgba(1, 91, 126, .12); animation: none; }
 .inputbar input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 14.5px; color: var(--ink); padding: 0 8px 0 14px; }
 .inputbar input::placeholder { color: var(--ink-3); }
 .trail { width: 48px; height: 48px; border: 0; background: none; color: var(--a); position: relative; }

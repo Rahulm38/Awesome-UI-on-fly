@@ -26,6 +26,11 @@
     }
     shown = vis || shown;
     Phone.tray(p);
+    const note = document.getElementById('mode-note');
+    if (note && p && p.type !== 'NONE' && (p.type !== 'READ' || p.panel)) {
+      note.textContent = 'Live tray open — tap inside the phone or keep typing';
+      note.classList.add('live-open');
+    }
   }
 
   // In "On send" mode the action waits for send; the chart preview still asks Jev which
@@ -70,6 +75,8 @@
   // ── a full turn ──────────────────────────────────────────────────────────
   async function send(turn) {
     seq++; clearTimeout(deb); Phone.tray(null); shown = null;   // in-flight keystrokes can no longer paint
+    const note = document.getElementById('mode-note');
+    if (note) { note.classList.remove('live-open'); note.textContent = live ? 'Type in the phone to see Jev react before you send' : 'Jev decides when you press send'; }
     busy = true;
     const done = Phone.thinking();
     try { const blocks = await message(turn, Phone.ctx); done(); Phone.bot(blocks, { card: blocks.usesCard }); }
@@ -118,6 +125,29 @@
   });
 
   Phone.on.send = turn => send({ replay: true, ...turn });
+  // When As-you-type is on, tapping an opening chip inside the phone or a "Try typing" pill
+  // types live into the input and pauses before send so the user interacts directly with the mobile tray.
+  let typingDemo = false;
+  async function typeLiveOnly(text) {
+    if (busy || typingDemo) return;
+    typingDemo = true;
+    form.classList.remove('nudge');
+    if (!live) setMode('live');
+    Phone.open();
+    input.value = ''; input.focus({ preventScroll: true });
+    replaying = true;
+    for (const ch of text) {
+      input.value += ch; input.scrollLeft = input.scrollWidth;
+      input.dispatchEvent(new Event('input'));
+      await new Promise(r => setTimeout(r, 42));
+    }
+    typingDemo = false;
+    replaying = false;
+  }
+  Phone.on.prefill = text => {
+    if (!live) { Phone.user(text); send({ text, replay: true }); return; }
+    typeLiveOnly(text);
+  };
   // A tray tap composes an ordinary turn: the person's own words + the card they picked.
   Phone.on.commit = extra => { const raw = input.value.trim(); if (!raw) return; const cr = Correct.fix(raw); Phone.clearInput(); Phone.user(cr.text, cr.changes); send({ text: cr.text, replay: replaying, ...extra }); replaying = false; };
   // Picking a "did you mean" row re-asks with that row's label — one way to build a tray, not two.
@@ -514,6 +544,24 @@
 
   if (!seenIntro()) setTimeout(playIntro, 1400);
   Phone.renderCards();
+  // Wire the "Try typing" chips under the phone to type live and stop before send
+  document.querySelectorAll('#try-type [data-type]').forEach(b => {
+    b.onclick = () => typeLiveOnly(b.dataset.type);
+  });
+
+  // Gentle cycling placeholder + subtle inputbar pulse until the user interacts with the input
+  const HINTS = ['Try typing “freeze my card”…', 'Try typing “where did my money go”…', 'Try typing “forgot” to see a tie…', 'Try typing “food vs transport”…'];
+  let hintIdx = 0, userTouched = false;
+  form.classList.add('nudge');
+  const stopNudge = () => { userTouched = true; form.classList.remove('nudge'); input.placeholder = 'Ask Nova…'; };
+  input.addEventListener('focus', stopNudge, { once: true });
+  input.addEventListener('input', e => { if (e.isTrusted) stopNudge(); });
+  setInterval(() => {
+    if (userTouched || input.value || document.activeElement === input || document.hidden) return;
+    input.placeholder = HINTS[hintIdx++ % HINTS.length];
+  }, 3200);
+  input.placeholder = HINTS[0];
+
   const openingState = () => {
     if (Phone.started()) return;
     const c = Phone.ctx.cardId && NovaData.card(Phone.ctx.cardId);
@@ -521,7 +569,7 @@
       title: 'Spending trends over time',
       sub: c ? `How ${NovaData.tag(c)} is tracking against last month.` : 'Review daily and monthly spending to stay on top of your budget.',
       panel: Insights.build('how does this month compare with last month', Phone.ctx),
-      chips: ['Where did my money go?', 'Anything unusual?', 'Which days do I spend most?', 'Show my subscriptions'],
+      chips: ['Freeze my card', 'Where did my money go?', 'Anything unusual?', 'Show my subscriptions'],
     });
   };
   openingState();
