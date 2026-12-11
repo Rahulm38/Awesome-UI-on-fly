@@ -62,7 +62,7 @@
   (async function ambient() {
     for (;;) {
       await new Promise(r => setTimeout(r, 1200));
-      if (performance.now() - lastHop < 3500 || document.hidden) continue;
+      if (performance.now() - lastHop < 3500 || document.hidden || !svg.parentElement.offsetWidth) continue;
       for (const k of (recorded.length ? recorded : SAMPLE)) {
         if (performance.now() - lastHop < 3500) break;
         await packet(k, '#0284c7', Math.max(320, graph.paths[k].getTotalLength() * 8), true);
@@ -109,8 +109,14 @@
   bus.on('turnDone', () => { hop('composer', 'phone').then(() => { cls('render', 'done'); NODES.render.ms.textContent = '✓'; }); setTimeout(() => { recorded = recording.slice(); showFlows(recorded); $('#live').className = 'live'; $('#live').lastChild.textContent = 'replaying last request'; }, 500); });
 
   function drawSummary() {
-    if (!spans.length) { $('#summary').innerHTML = '<span>Waiting for the first request</span>'; return; }
+    const badge = $('#hood-badge');
+    if (!spans.length) {
+      $('#summary').innerHTML = '<span>Waiting for the first request</span>';
+      if (badge) { badge.textContent = ''; badge.classList.remove('active'); }
+      return;
+    }
     const end = Math.max(...spans.map(s => s.start + s.dur));
+    if (badge) { badge.textContent = `${Math.round(end)} ms`; badge.classList.add('active'); }
     const by = id => spans.filter(s => s.node === id).reduce((a, s) => a + s.dur, 0);
     const ins = spans.find(s => s.node === 'insight' && s.req && s.req.snapshot);
     const items = [['Total', `${Math.round(end)} ms`, 'tot']];
@@ -218,14 +224,13 @@
     const res = { route: { type: 'choice', choice: top ? top.id : d.verdict === 'HANDOFF' ? 'OUT_OF_SCOPE' : 'NONE', probabilities: `IN ${d.route.IN_SCOPE.toFixed(2)} · OUT ${d.route.OUT_OF_SCOPE.toFixed(2)}` } };
     nouls.forEach(x => (res[qid(x.id)] = { type: 'noul', noul: +x.p.toFixed(2) }));
     const choice = top ? top.id : null;
-    const call = `<div class="call">
-      <div class="call-h"><span class="verb">POST</span><span>/v1/jev/decide</span><span class="mode ${trace && trace.replay ? 'rec' : 'live'}">${trace && trace.replay ? 'RECORDED' : 'LIVE'}</span>
-        <span class="st ${js && js.status !== 'ok' ? 'bad' : ''}">${js ? (js.status === 'ok' ? '200' : '504') : '200'}</span><span class="lat">${js ? Math.round(js.dur) + ' ms' : '—'}</span></div>
+    const call = `<details class="call-details"><summary class="call-h"><span class="verb">POST</span><span>/v1/jev/decide</span><span class="mode ${trace && trace.replay ? 'rec' : 'live'}">${trace && trace.replay ? 'RECORDED' : 'LIVE'}</span>
+        <span class="st ${js && js.status !== 'ok' ? 'bad' : ''}">${js ? (js.status === 'ok' ? '200' : '504') : '200'}</span><span class="lat">${js ? Math.round(js.dur) + ' ms' : '—'}</span><span class="call-chev">Inspect ▾</span></summary>
       <div class="call-b"><div><small>request</small><pre>${esc(compact(req))}</pre></div><div><small>response</small><pre>${esc(compact(res))}</pre></div></div>
       <div class="call-sel"><small>selection</small><ol>${steps}</ol><div class="choice-line" style="animation-delay:${si * 160 + 80}ms">choice → <b class="${choice ? '' : 'null'}">${choice || 'null'}</b>${choice ? '' : ` <em>· ${d.verdict.toLowerCase()}</em>`}</div></div>
-    </div>`;
+    </details>`;
     const body = `<div class="srs">${rows}</div>`;
-    box.innerHTML = head + body + call + (told ? `<div class="told-row"><small>phone told</small>${told}</div>` : '');
+    box.innerHTML = head + body + (told ? `<div class="told-row"><small>Sent to phone</small>${told}</div>` : '') + call;
     $('#scores-text').textContent = `“${cur.text.slice(0, 60)}”`;
   }
 

@@ -254,10 +254,23 @@
   GROUPS.forEach(([, , subs]) => subs.forEach(([, list]) => list.forEach(x => (x.label = x.q))));
   const box = $('#scenarios'), tabs = $('#scen-tabs');
   const tryPanel = $('#try');
+  const narrateBar = $('#narrate');
+  function setView(v) {
+    document.querySelectorAll('[data-view]').forEach(b => {
+      const on = b.dataset.view === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on);
+    });
+    document.querySelectorAll('[data-view-pane]').forEach(p => p.classList.toggle('on', p.dataset.viewPane === v));
+  }
+  document.querySelectorAll('[data-view]').forEach(b => (b.onclick = () => setView(b.dataset.view)));
+  A11y.roving($('#ws-tabs'));
+
   const narrate = html => {
-    $('#narrate').classList.remove('finished');
-    $('#narrate').innerHTML = `<span class="np"><i class="np-dot"></i><span class="np-label">Now playing</span><span>${html}</span></span><button class="btn sm np-open" type="button" aria-expanded="false" aria-controls="scenarios">All scenarios ${Icon('chevron-down', 14)}</button><i class="np-bar"></i>`;
-    $('#narrate .np-open').onclick = () => expand(true);
+    narrateBar.classList.remove('idle', 'finished');
+    narrateBar.classList.add('playing-now');
+    narrateBar.innerHTML = `<span class="np"><i class="np-dot"></i><span class="np-label">Playing</span><span>${html}</span></span><button class="btn sm np-open" type="button">Prompts</button><i class="np-bar"></i>`;
+    narrateBar.querySelector('.np-open').onclick = () => expand(true);
     A11y.announce(A11y.text(html));
   };
   // When a scenario ends, the bar becomes a clear next step instead of a quiet button at the far right.
@@ -265,20 +278,17 @@
   function finished(s) {
     const list = GROUPS[group][2].flatMap(([, l]) => l);
     const next = list[(list.indexOf(s) + 1) % list.length];
-    const bar = $('#narrate');
-    bar.innerHTML = `<span class="np done"><span class="np-ic">${Icon('check', 14)}</span><span class="np-txt"><small>Played</small><b>${s.q}</b></span></span>
-      <span class="np-acts"><button class="btn sm np-all" type="button" aria-controls="scenarios">All prompts ${Icon('chevron-down', 14)}</button><button class="btn sm np-next" type="button"><small>Next</small><span>${next.q}</span>${Icon('arrow-right', 14)}</button></span>`;
-    bar.classList.add('finished');
-    tryPanel.classList.remove('playing-now');
-    bar.querySelector('.np-all').onclick = () => expand(true);
-    bar.querySelector('.np-next').onclick = () => play(next, cardFor(next.q));
+    narrateBar.innerHTML = `<span class="np done"><span class="np-ic">${Icon('check', 14)}</span><span class="np-txt"><small>Played</small><b>${s.q}</b></span></span>
+      <span class="np-acts"><button class="btn sm np-all" type="button">All prompts</button><button class="btn sm np-next" type="button"><small>Next</small><span>${next.q}</span>${Icon('arrow-right', 14)}</button></span>`;
+    narrateBar.classList.remove('idle', 'playing-now');
+    narrateBar.classList.add('finished');
+    narrateBar.querySelector('.np-all').onclick = () => expand(true);
+    narrateBar.querySelector('.np-next').onclick = () => play(next, cardFor(next.q));
     A11y.announce(`${s.q} done. Next: ${next.q}`);
   }
-  // Collapsed scenarios are out of the tab order too (inert), not just out of sight.
-  const collapse = () => { tryPanel.classList.add('collapsed', 'playing-now'); tabs.inert = box.inert = true; };
+  const collapse = () => { setTimeout(() => setView('hood'), 180); };
   function expand(focus) {
-    if (!tryPanel.classList.contains('collapsed')) return;
-    tryPanel.classList.remove('collapsed'); tabs.inert = box.inert = false;
+    setView('prompts');
     renderGroup();
     if (focus) (box.querySelector('.pv-card.on') || tabs.querySelector('.on')).focus({ preventScroll: true });
   }
@@ -321,8 +331,10 @@
     const c = document.createElement('div');
     c.className = 'pv-card' + (s.q === current ? ' on' : '') + (s.steps ? ' story' : '');
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.dataset.q = s.q;
+    c.title = s.say;
     c.setAttribute('aria-label', `Play: ${s.q}`);
-    c.innerHTML = `<div class="pv-top"><span class="pv-q">${esc(s.q)}</span><em>${esc(s.k)}</em></div><p class="pv-say">${esc(s.say)}</p><i class="pv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></i>`;
+    c.innerHTML = `<div class="pv-top"><span class="pv-q">${esc(s.q)}</span><em>${esc(s.k)}</em></div><i class="pv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></i>`;
+    c.appendChild(preview(s));
     c.onclick = () => play(s, c);
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(s, c); } };
     return c;
@@ -343,7 +355,7 @@
   }
   function renderGroup() {
     const count = g => g[2].reduce((n, [, l]) => n + l.length, 0);
-    tabs.innerHTML = GROUPS.map((g, i) => `<button role="tab" id="sg-${i}" aria-controls="scenarios" class="${i === group ? 'on' : ''}" data-g="${i}"><b>${g[0]}<span>${count(g)}</span></b><small>${g[1]}</small></button>`).join('');
+    tabs.innerHTML = GROUPS.map((g, i) => `<button role="tab" id="sg-${i}" aria-controls="scenarios" class="${i === group ? 'on' : ''}" data-g="${i}"><b>${g[0]}<span>${count(g)}</span></b></button>`).join('');
     tabs.querySelectorAll('button').forEach(b => b.onclick = () => {
       const had = document.activeElement === b;
       group = +b.dataset.g; filter = 'All'; renderGroup();
@@ -423,7 +435,7 @@
     for (let i = 0; i < n; i++) {
       const st = s.steps[i];
       narrate(`<b>${s.q}</b> · step ${i + 1}/${n} → ${st.note}`);
-      tryPanel.classList.remove('playing-now'); void tryPanel.offsetWidth; tryPanel.classList.add('playing-now');
+      narrateBar.classList.remove('playing-now'); void narrateBar.offsetWidth; narrateBar.classList.add('playing-now');
       if (st.say) await typeAndSend(st.say);
       else {
         await new Promise(r => setTimeout(r, 900));
@@ -494,10 +506,10 @@
   }
   $('#replay-intro').onclick = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 400); };
 
-  // keyboard: / → type into the phone · Esc → reopen scenarios
+  // keyboard: / → type into the phone · Esc → return to Prompts
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); showPhone().then(() => input.focus({ preventScroll: true })); }
-    if (e.key === 'Escape') { if (rec) { rec.abort(); return; } const back = tryPanel.classList.contains('collapsed'); expand(back); if (!back) input.blur(); }
+    if (e.key === 'Escape') { if (rec) { rec.abort(); return; } const inHood = $('#view-hood').classList.contains('on'); if (inHood) expand(true); else input.blur(); }
   });
 
   if (!seenIntro()) setTimeout(playIntro, 1400);

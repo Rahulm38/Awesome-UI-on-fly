@@ -4,31 +4,31 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const META = {
-    phone:    { t: 'CLIENT', s: 'POST /v1/turn', c: '#475569', stage: '01 Request', id: 'EDGE-00' },
-    orch:     { t: 'ORCHESTRATOR', s: 'turn router', c: '#0284c7', stage: '02 Route', id: 'SVC-01' },
-    jev:      { t: 'JEV', s: 'decides · reads values', c: '#7c3aed', row: true },
+    phone:    { t: 'Client', s: 'POST /v1/turn', c: '#475569', stage: '01 Request' },
+    orch:     { t: 'Orchestrator', s: 'turn router', c: '#0284c7', stage: '02 Route' },
+    jev:      { t: 'Jev', s: 'decides · reads values', c: '#7c3aed', row: true },
     llm:      { t: 'LLM', s: 'wording · answers only', c: '#db2777', row: true },
-    insight:  { t: 'INSIGHTS', s: 'Jev picks · code draws', c: '#0891b2', row: true },
-    rules:    { t: 'SCREEN LINK', s: 'if Jev is down', c: '#d97706', row: true, fallback: true },
-    safety:   { t: 'SAFETY GATE', s: 'deterministic', c: '#16a34a', stage: '04 Guard', id: 'SVC-02' },
-    bank:     { t: 'CORE BANKING', s: 'write · read-back', c: '#2563eb', stage: '05 Execute', id: 'EXT-01' },
-    composer: { t: 'UI COMPOSER', s: 'results → blocks', c: '#c026d3', stage: '06 Compose', id: 'SVC-03' },
-    render:   { t: 'CLIENT', s: 'renders blocks', c: '#475569', stage: '07 Render', id: 'EDGE-00' },
+    insight:  { t: 'Insights', s: 'Jev picks · code draws', c: '#0891b2', row: true },
+    rules:    { t: 'Screen link', s: 'if Jev is down', c: '#d97706', row: true, fallback: true },
+    safety:   { t: 'Safety gate', s: 'deterministic', c: '#16a34a', stage: '04 Guard' },
+    bank:     { t: 'Core banking', s: 'write · read-back', c: '#2563eb', stage: '05 Execute' },
+    composer: { t: 'UI composer', s: 'results → blocks', c: '#c026d3', stage: '06 Compose' },
+    render:   { t: 'Client', s: 'renders blocks', c: '#475569', stage: '07 Render' },
   };
   const ROWS = ['jev', 'llm', 'insight', 'rules'];
   // Plain-language narration of what the request is doing right now.
   const SAY = {
-    orch: '02 Route → orchestrator receives the turn and fans out',
-    jev: '03 Decide → Jev picks the action and reads its values · one call ≈ 450 ms',
-    llm: '06 Compose → the LLM words the headline · Jev checks it',
-    insight: '03 Decide → Jev reads which chart · code draws it from the warm snapshot',
-    rules: '03 Decide → Jev unavailable · no second decider: link to the right screen',
-    safety: '04 Guard → safety gate: card · eligibility · values · lane',
-    bank: '05 Execute → write to core banking, then read it back',
-    composer: '06 Compose → results become UI blocks',
-    render: '07 Render → the phone draws what it was sent',
-    snap: '03 Decide → snapshot refresh · one read from core banking, shared',
-    preview: 'Keystroke → one Jev call reads which chart · the action waits for send',
+    orch: 'Orchestrator receives the turn and fans out',
+    jev: 'Jev picks the action and reads its values · one call ≈ 450 ms',
+    llm: 'LLM words the headline · Jev verifies it',
+    insight: 'Jev picks the chart · code draws it from the warm snapshot',
+    rules: 'Jev unavailable · linking directly to the right screen',
+    safety: 'Safety gate checks card, eligibility, values, and lane',
+    bank: 'Writes to core banking, then reads back to verify',
+    composer: 'Composes results into UI blocks',
+    render: 'Phone renders the UI blocks',
+    snap: 'Refreshes the shared snapshot from core banking',
+    preview: 'Keystroke preview · Jev picks the chart while the action waits for send',
   };
   const SAMPLE = ['phone-orch', 'orch-group', 'in-jev', 'out-jev', 'group-safety', 'safety-bank', 'bank-composer', 'composer-render'];
   const VERTICAL_BELOW = 640;   // container px: under this the wide drawing's text drops below ~7px
@@ -57,7 +57,7 @@
     };
     ROWS.forEach(id => { edges['in-' + id] = fan(GX, Yc, RX, rowY[id]); edges['out-' + id] = fan(RX + RW, rowY[id], GX + GW, Yc); });
     return { view: [-8, 0, END + 16, GB + 12], box, edges, group: { x: GX, y: GY, w: GW, h: GB - GY }, div: [GX + 10, GX + GW - 10, GY + 206],
-      text: { id: 15, t: 33, s: 48, rt: 17, rs: 31 }, stageDy: 9 };
+      text: { t: 25, s: 42, rt: 16, rs: 30 }, stageDy: 9 };
   }
 
   // ── top → bottom (phones): one column; each parallel call has its own rail in and out,
@@ -87,7 +87,7 @@
       edges['out-' + id] = `M${RX + RW},${ry}H${b - 6}Q${b},${ry} ${b},${ry + 6}V${GB - 16}C${b},${GB - 4} ${cx},${GB - 12} ${cx},${GB}`;
     });
     return { view: [0, 0, 300, y - GAP + 10], box, edges, group: { x: GX, y: GT, w: GW, h: GB - GT }, div: [RX, RX + RW, (rowY.insight + rowY.rules) / 2],
-      text: { id: 12, t: 26, s: 38, rt: 15, rs: 28 }, stageDy: 7 };
+      text: { t: 19, s: 33, rt: 15, rs: 28 }, stageDy: 7 };
   }
 
   function FlowGraph(svg, opts = {}) {
