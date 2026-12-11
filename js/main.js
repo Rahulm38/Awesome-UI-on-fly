@@ -403,7 +403,7 @@
     }
     if (sections.length > 2) {
       const chips = document.createElement('div'); chips.className = 'pv-chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Filter');
-      chips.innerHTML = ['All', ...sections.map(([t]) => t)].map(t => `<button type="button" class="${t === filter ? 'on' : ''}" aria-pressed="${t === filter}">${esc(t)}${t === 'All' ? '' : `<span>${sections.find(x => x[0] === t)[1].length}</span>`}</button>`).join('');
+      chips.innerHTML = ['All', ...sections.map(([t]) => t)].map(t => `<button type="button" class="${t === filter ? 'on' : ''}" aria-pressed="${t === filter}">${esc(t)}</button>`).join('');
       chips.querySelectorAll('button').forEach((b, i) => (b.onclick = () => { filter = i ? sections[i - 1][0] : 'All'; renderGroup(); }));
       box.appendChild(chips);
     }
@@ -544,23 +544,35 @@
 
   if (!seenIntro()) setTimeout(playIntro, 1400);
   Phone.renderCards();
-  // Wire the "Try typing" chips under the phone to type live and stop before send
-  document.querySelectorAll('#try-type [data-type]').forEach(b => {
-    b.onclick = () => typeLiveOnly(b.dataset.type);
-  });
-
-  // Gentle cycling placeholder + subtle inputbar pulse until the user interacts with the input
-  const HINTS = ['Try typing “freeze my card”…', 'Try typing “where did my money go”…', 'Try typing “forgot” to see a tie…', 'Try typing “food vs transport”…'];
-  let hintIdx = 0, userTouched = false;
+  // Animated typewriter placeholder + soft sheen on the phone's input bar until the user interacts
+  const HINTS = ['Try “freeze my card”', 'Try “where did my money go”', 'Try “forgot”', 'Try “food vs transport”'];
+  let userTouched = false;
   form.classList.add('nudge');
   const stopNudge = () => { userTouched = true; form.classList.remove('nudge'); input.placeholder = 'Ask Nova…'; };
   input.addEventListener('focus', stopNudge, { once: true });
   input.addEventListener('input', e => { if (e.isTrusted) stopNudge(); });
-  setInterval(() => {
-    if (userTouched || input.value || document.activeElement === input || document.hidden) return;
-    input.placeholder = HINTS[hintIdx++ % HINTS.length];
-  }, 3200);
-  input.placeholder = HINTS[0];
+  (async function typeHint() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { input.placeholder = HINTS[0] + '…'; return; }
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    for (let idx = 0; !userTouched; idx = (idx + 1) % HINTS.length) {
+      while (!userTouched && (input.value || document.activeElement === input || document.hidden)) await wait(300);
+      if (userTouched) break;
+      const text = HINTS[idx];
+      for (let i = 1; i <= text.length && !userTouched && !input.value; i++) {
+        input.placeholder = text.slice(0, i) + '│';
+        await wait(48);
+      }
+      for (let b = 0; b < 4 && !userTouched && !input.value; b++) {
+        input.placeholder = text + (b % 2 ? '│' : '');
+        await wait(420);
+      }
+      for (let i = text.length; i >= 0 && !userTouched && !input.value; i--) {
+        input.placeholder = text.slice(0, i) + (i ? '│' : '');
+        await wait(22);
+      }
+      await wait(240);
+    }
+  })();
 
   const openingState = () => {
     if (Phone.started()) return;

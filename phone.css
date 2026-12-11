@@ -3,7 +3,7 @@
   --a: #015b7e; --a-soft: #e7eef2; --ink: #222; --ink-2: #646464; --ink-3: #737373; --ink-4: #bdbdbd;
   --hair: #e6e6e6; --fill: #f5f5f5; --ok-bg: #f0f9f0; --warn-bg: #fff6ea; --warn-b: #ffaa2a; --err: #e63636;
   --ease: cubic-bezier(.2, .7, .3, 1);
-  width: 354px; height: clamp(520px, calc(100vh - 178px), 660px); margin: 0 auto; border-radius: 44px; padding: 7px; position: relative; background: #050506;
+  width: 362px; height: clamp(560px, calc(100vh - 128px), 720px); margin: 0 auto; border-radius: 46px; padding: 7px; position: relative; background: #050506;
   box-shadow: 0 0 0 1.5px #45454d, 0 0 0 4.5px #1c1c21, 0 0 0 5.5px #34343b, 0 32px 64px -24px rgba(15, 23, 42, .45), 0 12px 24px -12px rgba(15, 23, 42, .25);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
 }
@@ -138,10 +138,12 @@
 .tray-mini { margin-left: auto; text-align: right; } .tray-mini b { display: block; font-size: 15px; color: var(--ink); } .tray-mini small { font-size: 11px; }
 
 /* input */
-.inputbar { flex: none; display: flex; align-items: center; margin: 0 14px 16px; min-height: 48px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s; }
-.inputbar.nudge { border-color: rgba(1, 91, 126, .45); animation: input-nudge 2.6s ease-in-out infinite; }
-@keyframes input-nudge { 0%, 100% { box-shadow: 0 0 0 0 rgba(1, 91, 126, .18); } 50% { box-shadow: 0 0 0 4px rgba(1, 91, 126, .12); } }
-.inputbar:focus-within { border-color: #015b7e; box-shadow: 0 0 0 3px rgba(1, 91, 126, .12); animation: none; }
+.inputbar { position: relative; flex: none; display: flex; align-items: center; margin: 0 14px 16px; min-height: 48px; border: 1.5px solid var(--hair); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
+.inputbar.nudge { border-color: rgba(1, 91, 126, .5); background: linear-gradient(110deg, #fff 35%, #f0f7fa 50%, #fff 65%) 0 0 / 240% 100% no-repeat; animation: input-nudge 2.8s ease-in-out infinite, input-sheen 3.4s ease-in-out infinite; }
+.inputbar.nudge input::placeholder { color: #015b7e; opacity: .78; font-weight: 500; }
+@keyframes input-nudge { 0%, 100% { box-shadow: 0 2px 10px -2px rgba(1, 91, 126, .14), 0 0 0 0 rgba(1, 91, 126, .22); } 50% { box-shadow: 0 6px 18px -4px rgba(1, 91, 126, .22), 0 0 0 5px rgba(1, 91, 126, .08); } }
+@keyframes input-sheen { 0% { background-position: 120% 0; } 55%, 100% { background-position: -120% 0; } }
+.inputbar:focus-within { border-color: #015b7e; background: #fff; box-shadow: 0 4px 16px -4px rgba(1, 91, 126, .22), 0 0 0 3px rgba(1, 91, 126, .12); animation: none; }
 .inputbar input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 14.5px; color: var(--ink); padding: 0 8px 0 14px; }
 .inputbar input::placeholder { color: var(--ink-3); }
 .trail { width: 48px; height: 48px; border: 0; background: none; color: var(--a); position: relative; }
